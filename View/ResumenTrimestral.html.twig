@@ -9,6 +9,16 @@
     <div class="row align-items-end mb-4">
         <div class="col-auto">
             <form method="get" class="row g-2 align-items-end">
+                {% if fsc.empresas | length > 1 %}
+                <div class="col-auto">
+                    <label class="form-label fw-bold">Empresa</label>
+                    <select name="idempresa" class="form-select" onchange="this.form.submit()">
+                        {% for e in fsc.empresas %}
+                            <option value="{{ e.idempresa }}" {% if e.idempresa == fsc.idempresa %}selected{% endif %}>{{ e.nombrecorto }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
                 <div class="col-auto">
                     <label class="form-label fw-bold">Año</label>
                     <select name="anyo" class="form-select" onchange="this.form.submit()">
@@ -29,7 +39,7 @@
             </form>
         </div>
         <div class="col-auto ms-auto">
-            <a href="ExportResumenPDF?anyo={{ fsc.anyo }}&trimestre={{ fsc.trimestre }}"
+            <a href="ExportResumenPDF?anyo={{ fsc.anyo }}&trimestre={{ fsc.trimestre }}&idempresa={{ fsc.idempresa }}"
                class="btn btn-danger btn-lg" target="_blank">
                 <i class="fas fa-file-pdf"></i> Descargar PDF
             </a>
