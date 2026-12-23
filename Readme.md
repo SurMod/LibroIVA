@@ -1,6 +1,6 @@
 # LibroIVA
 
-Plugin para FacturaScripts 2025 o superior orientado a **autónomos y agentes comerciales en España**.
+Plugin para FacturaScripts 2026.4 o superior orientado a **autónomos y agentes comerciales en España**.
 
 Genera el libro de IVA trimestral con todo lo necesario para presentar los modelos fiscales trimestrales.
 
@@ -9,6 +9,9 @@ Genera el libro de IVA trimestral con todo lo necesario para presentar los model
 - Resumen trimestral de IVA en pantalla (Mod. 303)
 - Cálculo de IRPF retenido y rendimiento neto (Mod. 130)
 - **El IVA repercutido, el IVA soportado y los gastos deducibles se calculan según la CONTABILIDAD** (cuentas 477, 472 y grupo 6 excepto la 678), no según las facturas: si un asiento ajusta el IVA o el gasto de una factura (p.ej. por prorrata de IVA), el libro refleja el importe real contabilizado. Esto incluye automáticamente gastos que no vienen de una factura de proveedor, como nóminas (640), Seguridad Social a cargo de la empresa (642) o amortizaciones (680, 681...).
+- **Varias empresas**: cada libro es de una sola empresa; si tienes más de una, sale un selector.
+- No cuenta los asientos de apertura, cierre, regularización de PyG ni **regularización de IVA**, así que el resultado es el mismo antes y después de regularizar el trimestre.
+- Compatible con MySQL/MariaDB y PostgreSQL.
 - Las facturas de clientes/proveedores se siguen mostrando en detalle (páginas 1 y 2 del PDF) tal cual constan, como listado de referencia.
 - Exportación a PDF del libro completo con tres páginas:
   - **Pág. 1** — Facturas emitidas (clientes): base, IVA 21%, IRPF -15%, total
@@ -20,8 +23,8 @@ Genera el libro de IVA trimestral con todo lo necesario para presentar los model
 
 ## Requisitos
 
-- FacturaScripts 2025 o superior
-- Plugin **PlantillasPDF** instalado y activo
+- FacturaScripts 2026.4 o superior
+- Plugin **PlantillasPDF** 6.81 o superior, instalado y activo
 - Módulo de contabilidad activo (tablas `asientos`, `partidas`) y de facturación (`facturascli`, `facturasprov`)
 
 ## Instalación
@@ -45,5 +48,5 @@ Adicionalmente, el plugin crea un formato específico **"Libro IVA"** en la pest
 
 **Prioridad de búsqueda del formato:**
 1. Formato llamado `Libro IVA` (creado automáticamente)
-2. Formato con `autoaplicar = 1` para la empresa
+2. Formato con "aplicar automáticamente" para la empresa
 3. Primer formato disponible
